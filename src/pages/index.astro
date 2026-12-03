@@ -1,51 +1,74 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import questions from '../data/questions.json';
 ---
 <Layout>
-  <section class="personal-home" aria-label="Introduction">
-    <p class="opening">I’m Sean. I’ve spent the last decade and a half building and investing in companies, from inception through growth.</p>
-  </section>
+  <div class="homepage">
+    <section id="work" aria-labelledby="name">
+      <h1 id="name">Sean Fanning</h1>
+      <p class="opening">I’m a partner at <a href="https://www.meritholdings.com/">Merit Holdings</a>. We buy software businesses that lead in their niches and own them for the long term.</p>
+      <p>I like businesses whose software is part of how an industry gets its work done. As software gets cheaper to build, I’m interested in what customers would still have a hard time replacing and where it makes sense to reinvest.</p>
+      <p>A question I keep coming back to is when a tool for one part of the job can help a whole industry work together. If it helps buyers find suppliers or operators coordinate jobs, does it get more useful to the people already there as more people join?</p>
+      <p class="background">I previously founded <a href="https://www.racepace.cc/">Racepace</a>, invested at <a href="https://pathlight.vc/">Pathlight Ventures</a> and <a href="https://openviewpartners.com/">OpenView</a>, and worked at <a href="https://dispatch.me/">Dispatch</a>. Outside work, I spend a lot of time on a bike.</p>
+    </section>
 
-  <section id="work" class="home-section narrative">
-    <h2>Work & background</h2>
-    <ul class="skim-list work-list">
-      <li><a href="https://www.meritholdings.com/" target="_blank" rel="noreferrer">Merit Holdings</a> <span>— Long-term ownership, durable growth &amp; applied AI.</span></li>
-      <li><a href="https://www.racepace.cc/" target="_blank" rel="noreferrer">Racepace</a> <span>— Coaching and community for endurance athletes.</span></li>
-      <li><a href="https://pathlight.vc/" target="_blank" rel="noreferrer">Pathlight Ventures</a> <span>— Inception and pre-seed through early Series A.</span></li>
-      <li><a href="https://openviewpartners.com/" target="_blank" rel="noreferrer">OpenView</a> <span>— Growth investing. Series A, Series B, and beyond.</span></li>
-      <li><a href="https://dispatch.me/" target="_blank" rel="noreferrer">Dispatch</a> <span>— Company building in field services software.</span></li>
-    </ul>
-  </section>
-
-  <section id="conversation" class="home-section narrative">
-    <h2>Talk to me about</h2>
-    <ul class="skim-list">
-      <li>You have early customers getting value, but haven’t found a repeatable way to reach more.</li>
-      <li>You’re assessing a business’s capacity for durable growth and where applied AI can strengthen it.</li>
-      <li>You’re exploring an unusual ownership or capital structure, particularly where data, software, and operating businesses meet.</li>
-    </ul>
-  </section>
-
-  <section id="questions" class="home-section narrative">
-    <h2>Questions I keep coming back to</h2>
-    <ul class="skim-list question-list">
-      {questions.map(({ topic, question, href }) => <li><strong>{topic}{/[.!?]$/.test(topic) ? '' : '.'}</strong> {question}{href && <a class="question-note" href={href}>Working note ↗</a>}</li>)}
-    </ul>
-  </section>
-
-  <section id="writing" class="home-section">
-    <h2>Selected writing</h2>
-    <a class="writing-item" href="https://seanfanning.substack.com" target="_blank" rel="noreferrer"><span class="writing-title">Capital Markets Roundup <span>↗</span></span><span class="writing-description">My archive of writing on markets and companies.</span></a>
-    <a class="writing-item" href="https://www.racepace.cc/blog/leadville-100-training" target="_blank" rel="noreferrer"><span class="writing-title">My Leadville 100 Training <span>↗</span></span><span class="writing-description">Structure, consistency, and the preparation behind a long day on the bike.</span></a>
-    <a class="writing-item" href="https://www.racepace.cc/blog/my-leadville-100-fueling-strategy" target="_blank" rel="noreferrer"><span class="writing-title">My Leadville 100 Fueling Strategy <span>↗</span></span><span class="writing-description">The plan, the constraints, and what actually happened on race day.</span></a>
-  </section>
-
-  <section class="home-section narrative personal-section">
-    <h2>Outside work</h2>
-    <ul class="skim-list">
-      <li>Cycling, training, and racing. Leadville 100 finisher.</li>
-      <li>Former president and captain, Boston College men’s rowing.</li>
-    </ul>
-  </section>
+    <section id="writing" aria-labelledby="writing-heading">
+      <h2 id="writing-heading">Writing</h2>
+      <ul>
+        <li><a href="/thoughts/from-software-to-operations">From software to operations</a></li>
+        <li><a href="https://seanfanning.substack.com">Capital Markets Roundup</a></li>
+        <li><a href="https://www.racepace.cc/blog/leadville-100-training">How I trained for the Leadville 100</a></li>
+      </ul>
+    </section>
+  </div>
 </Layout>
+
+<style>
+  .homepage {
+    max-width: 35rem;
+  }
+
+  .homepage h1 {
+    margin: 0 0 1.25rem;
+    color: var(--green);
+    font: 400 clamp(3rem, 8vw, 4.25rem) / 1 'Instrument Serif', Georgia, serif;
+    letter-spacing: -0.025em;
+  }
+
+  .homepage p {
+    color: #323b33;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .homepage .opening {
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .homepage .background {
+    color: #526050;
+  }
+
+  .homepage section + section {
+    margin-top: 2.5rem;
+  }
+
+  .homepage h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .homepage a {
+    text-decoration: underline;
+    text-decoration-color: #8a9c84;
+    text-underline-offset: 0.2em;
+  }
+
+  .homepage ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    line-height: 1.95;
+  }
+</style>
